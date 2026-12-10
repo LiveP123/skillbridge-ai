@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skill Gap Analyzer — תצוגת דמו אינטראקטיבית</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700&family=Tinos:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f8f6f2;
+      --bg-card: #ffffff;
+      --bg-muted: #f2eee7;
+      --bg-accent-soft: #eaf2f7;
+      --border-hairline: #e4ddd2;
+      --text-primary: #2b2520;
+      --text-secondary: #5c534b;
+      --accent-blue: #3e637a;
+      --accent-blue-dark: #2f4d60;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Heebo', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 20px 56px;
+    }
+
+    .hero {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: 14px;
+      padding: 28px 34px;
+      margin-bottom: 20px;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      color: var(--accent-blue);
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-family: 'Tinos', Georgia, serif;
+      font-size: 31px;
+      font-weight: 400;
+      color: var(--text-primary);
+    }
+
+    .hero p {
+      margin: 0 0 18px;
+      color: var(--text-secondary);
+      font-size: 14.5px;
+      max-width: 820px;
+    }
+
+    .stack-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .stack-pill {
+      background: var(--bg-page);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .stepper-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 20px;
+    }
+
+    .step-tab {
+      position: relative;
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 11px;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .step-tab::after {
+      content: '';
+      position: absolute;
+      bottom: 2px;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background-color: var(--accent-blue);
+      transition: width 0.25s ease, left 0.25s ease;
+    }
+
+    .step-tab:hover {
+      color: var(--text-primary);
+    }
+
+    .step-tab:hover::after,
+    .step-tab.active::after {
+      width: 80%;
+      left: 10%;
+    }
+
+    .step-tab.active {
+      color: var(--accent-blue);
+      font-weight: 600;
+    }
+
+    .stage-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .stage-header {
+      padding: 22px 30px;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .stage-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .step-counter {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-blue);
+      background: var(--bg-accent-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .component-tag {
+      font-size: 12px;
+      color: var(--text-secondary);
+      border: 1px solid var(--border-hairline);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .media-badge {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #225435;
+      background: #edf6f0;
+      border: 1px solid #b8dec5;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .stage-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .stage-controls {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--bg-page);
+      border-color: var(--accent-blue);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent-blue);
+      color: #ffffff;
+      border-color: var(--accent-blue);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-blue-dark);
+      border-color: var(--accent-blue-dark);
+    }
+
+    .stage-body {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      min-height: 470px;
+    }
+
+    @media (max-width: 860px) {
+      .stage-body {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stage-details {
+      padding: 26px 28px;
+      border-left: 1px solid var(--border-hairline);
+      background: #fcfbf9;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    @media (max-width: 860px) {
+      .stage-details {
+        border-left: none;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+    }
+
+    .detail-block h3 {
+      margin: 0 0 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent-blue);
+    }
+
+    .detail-block p {
+      margin: 0 0 16px;
+      font-size: 13.8px;
+      color: var(--text-secondary);
+    }
+
+    .io-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 13px;
+    }
+
+    .io-row {
+      margin-bottom: 8px;
+    }
+
+    .io-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .io-label {
+      font-weight: 600;
+      color: var(--text-primary);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .stage-visual {
+      padding: 24px;
+      background: var(--bg-page);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .media-wrapper {
+      width: 100%;
+      text-align: center;
+    }
+
+    .screenshot-img,
+    .screenshot-video {
+      max-width: 100%;
+      max-height: 520px;
+      border-radius: 10px;
+      border: 1px solid var(--border-hairline);
+      background: #ffffff;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .screenshot-img {
+      cursor: zoom-in;
+    }
+
+    .zoom-hint {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .footer {
+      margin-top: 24px;
+      padding: 16px 24px;
+      background: var(--bg-muted);
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 22, 19, 0.88);
+      z-index: 1000;
+      padding: 28px;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 92vh;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="eyebrow">AUTOMATED CAREER INTELLIGENCE · LIVE WALKTHROUGH</div>
+      <h1>Skill Gap Analyzer — תצוגת דמו אינטראקטיבית</h1>
+      <p>
+        סקירה מלאה של סוכן האוטומציה שסורק משרות פתוחות מהשוק, משווה אותן מול קורות החיים האישיים (<span dir="ltr">data/cv.md</span>), מזהה פערי מיומנויות מדורגים לפי ביקוש, ושולח דוח למידה אישי ל-Gmail לצד סנכרון מלא לטבלת מעקב ב-Notion.
+      </p>
+      <div class="stack-row" dir="ltr">
+        <span class="stack-pill">n8n Orchestration</span>
+        <span class="stack-pill">Gemini Hydrogen</span>
+        <span class="stack-pill">HTML / JS Frontend</span>
+        <span class="stack-pill">Greenhouse Job API</span>
+        <span class="stack-pill">Gmail SMTP Report</span>
+        <span class="stack-pill">Notion CSV Tracker</span>
+      </div>
+    </header>
+
+    <nav class="stepper-nav" id="stepperNav" aria-label="שלבי ההדגמה"></nav>
+
+    <main class="stage-card">
+      <div class="stage-header">
+        <div>
+          <div class="stage-meta">
+            <span class="step-counter" id="stepCounter">שלב 1 מתוך 9</span>
+            <span class="component-tag" id="componentTag" dir="ltr">index.html</span>
+            <span class="media-badge" id="mediaBadge">צילום מסך</span>
+          </div>
+          <h2 class="stage-title" id="stageTitle"></h2>
+        </div>
+        <div class="stage-controls">
+          <button class="btn" id="prevBtn" type="button">הקודם</button>
+          <button class="btn btn-primary" id="nextBtn" type="button">הבא</button>
+        </div>
+      </div>
+
+      <div class="stage-body">
+        <aside class="stage-details">
+          <div>
+            <div class="detail-block">
+              <h3>מה קורה בשלב הזה</h3>
+              <p id="stageDescription"></p>
+            </div>
+            <div class="detail-block">
+              <h3>מה רואים בתצוגה</h3>
+              <p id="stageVisualNote"></p>
+            </div>
+          </div>
+
+          <div class="io-box">
+            <div class="io-row">
+              <span class="io-label">קלט (Input):</span>
+              <span id="stageInput"></span>
+            </div>
+            <div class="io-row">
+              <span class="io-label">פלט (Output):</span>
+              <span id="stageOutput"></span>
+            </div>
+          </div>
+        </aside>
+
+        <section class="stage-visual" id="stageVisual"></section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      נבנה ע״י <strong dir="ltr">Chaya V.</strong> בעזרת <strong dir="ltr">n8n</strong>, <strong dir="ltr">Gemini Hydrogen</strong>, <strong dir="ltr">HTML/JS</strong> ו-<strong dir="ltr">Notion</strong>
+    </footer>
+  </div>
+
+  <div class="lightbox" id="lightbox" title="לחצי לסגירה">
+    <img id="lightboxImg" src="" alt="תצוגה מוגדלת" />
+  </div>
+
+  <script>
+    const steps = [
+      {
+        shortTitle: '1. הזנת קישור',
+        title: 'מסך הפתיחה של האתר והזנת קישור משרה',
+        component: 'index.html · Frontend',
+        type: 'image',
+        file: 'screenshots/Link to extract.png',
+        description: 'ממשק הווב העצמאי בנוי בפריסת מסך מלא בשתי עמודות ומאפשר להדביק קישור למשרה פתוחה (או להזין פרטים ידנית עבור משרות חסומות כמו LinkedIn).',
+        visualNote: 'דף הבית הנקי בעיצוב שמנת וכחול-צפחה, כשבשדה העליון מימין מודבק קישור המשרה לפני הלחיצה על כפתור השליפה.',
+        input: 'כתובת URL גולמית של משרה פתוחה.',
+        output: 'קריאת POST אל ה-Webhook המקומי /webhook/extract-job.'
+      },
+      {
+        shortTitle: '2. שאיבה אוטומטית',
+        title: 'חילוץ אוטומטי של פרטי המשרה למילוי הטופס',
+        component: 'index.html + Gemini',
+        type: 'image',
+        file: 'screenshots/extracred job URL.png',
+        description: 'לאחר הלחיצה על "שלוף פרטי משרה אוטומטית", n8n מושך את הדף, מנקה HTML ומחלץ בעזרת Gemini את שם המשרה, החברה, המיקום והתיאור ישירות לתוך הטופס.',
+        visualNote: 'פרטי משרת Chip Design Student ב-Amazon (Annapurna Labs) בחיפה ממולאים אוטומטית בטופס, לצד הודעת אישור ירוקה מימין.',
+        input: 'קוד ה-HTML הנקי של עמוד המשרה.',
+        output: 'טופס מלא ומוכן לשיגור לניתוח בלחיצת כפתור.'
+      },
+      {
+        shortTitle: '3. זרימת השאיבה ב-n8n',
+        title: 'מאחורי הקלעים: מסלול חילוץ המשרה מקישור ב-n8n',
+        component: 'n8n · Webhook Extract',
+        type: 'image',
+        file: 'screenshots/recieved job URL flow.png',
+        description: 'הענף הימני העליון ב-n8n קולט את הקישור ב-Webhook, מושך את הדף, מסיר תגיות מיותרות ומחזיר לאתר אובייקט JSON מובנה.',
+        visualNote: 'כל ששת המודולים במסלול השאיבה מסומנים בירוק לאחר ביצוע מוצלח והחזרת הנתונים לממשק הווב.',
+        input: 'בקשת POST מ-index.html עם כתובת המשרה.',
+        output: 'תגובת JSON עם שדות המשרה המחולצים.'
+      },
+      {
+        shortTitle: '4. זרימת הניתוח ב-n8n',
+        title: 'מאחורי הקלעים: הצלבה מול קורות החיים והפקת הדוח',
+        component: 'n8n · AI Analysis Pipeline',
+        type: 'image',
+        file: 'screenshots/submitted job flow.png',
+        description: 'לאחר הלחיצה על "נתח פערי מיומנויות", המשרה עוברת דרך Merge, מתאחדת עם קריאת קורות החיים (cv.md) מהדיסק, ומנותחת ב-Gemini Hydrogen.',
+        visualNote: 'המסלול המלא עם סימוני הצלחה ירוקים: איחוד המשרה, ניתוח הפערים, שמירת skill_gaps.csv ושליחת הדוח במייל.',
+        input: 'פרטי המשרה שאושרו בטופס + קובץ cv.md המקומי.',
+        output: 'קובץ CSV מעודכן ומייל HTML מעוצב שנשלח ל-Gmail.'
+      },
+      {
+        shortTitle: '5. סריקה אוטומטית (וידאו)',
+        title: 'הרצה חיה של סריקת השוק המתוזמנת ב-n8n',
+        component: 'n8n · Greenhouse API',
+        type: 'video',
+        file: 'screenshots/video_2.mp4',
+        description: 'בנוסף להזנה מהאתר, המערכת כוללת טריגר מתוזמן הסורק אוטומטית חברות הייטק דרך ה-API של Greenhouse ומעדכן את פערי המיומנויות ברקע.',
+        visualNote: 'הקלטת מסך חיה של הרצת הזרימה ב-n8n מהשליפה ועד להודעת "Workflow executed successfully".',
+        input: 'רשימת חברות היעד ב-Target Companies.',
+        output: 'ניתוח מרוכז של משרות פתוחות מהשוק מול cv.md.'
+      },
+      {
+        shortTitle: '6. דוח אישי ב-Gmail',
+        title: 'קבלת הדוח האישי המעוצב בתיבת ה-Gmail',
+        component: 'Gmail SMTP · HTML Report',
+        type: 'image',
+        file: 'screenshots/recieved email 1.png',
+        description: 'מודול Build HTML Report מרכיב מסמך עברי מעוצב מימין לשמאל עם פנייה אישית, פירוט המיומנויות החסרות, שמות החברות וסילבוס למידה קצר.',
+        visualNote: 'המייל שהתקבל בתיבה עם הכותרת "היי חיה, הנה הצעד הבא בחיפוש העבודה שלך — 4 מיומנויות שכדאי להכיר" וכרטיסיות הלמידה.',
+        input: 'פלט המיומנויות החסרות מתוך Gemini Hydrogen.',
+        output: 'מייל HTML רספונסיבי הכולל כפתורי חיפוש מדריכים ב-Google.'
+      },
+      {
+        shortTitle: '7. סקירת המייל (וידאו)',
+        title: 'מעבר מלא על כרטיסיות הסילבוס וחתימת הפרויקט במייל',
+        component: 'Gmail · Actionable Syllabus',
+        type: 'video',
+        file: 'screenshots/video_3.mp4',
+        description: 'כל כרטיסייה במייל מציגה את תחום הידע, החברה שדרשה אותו, תוכנית לימודים ממוקדת לפי שעות עם מיני-פרויקט, וקישור ישיר למדריכים.',
+        visualNote: 'גלילה על כל 4 המיומנויות שזוהו (Verilog, UVM, Linux Shell Scripting & Tcl, Digital Logic Design) והחתימה למטה.',
+        input: 'תוכנית הלמידה שנבנתה לכל פער מיומנות.',
+        output: 'מפת דרכים מעשית ללמידה עצמית.'
+      },
+      {
+        shortTitle: '8. סנכרון Notion (וידאו)',
+        title: 'ייבוא הנתונים וסנכרון טבלת המעקב ב-Notion',
+        component: 'Notion · Skill Gaps Tracker',
+        type: 'video',
+        file: 'screenshots/video_1.mp4',
+        description: 'הקובץ skill_gaps.csv שנוצר אוטומטית בסיום הריצה מיובא לתוך מסד הנתונים ב-Notion לצורך ניהול ומעקב שוטף אחר התקדמות הלמידה.',
+        visualNote: 'הקלטת מסך של ייבוא עמודות ה-CSV לתוך טבלת skill_gaps ב-Notion והצגת כל המיומנויות החדשות.',
+        input: 'קובץ skill_gaps.csv מהתיקייה המקומית.',
+        output: 'טבלת מעקב מסונכרנת ב-Notion.'
+      },
+      {
+        shortTitle: '9. מבנה הפרויקט',
+        title: 'ארגון קבצי המערכת ותיקיית ההגשה ב-VS Code',
+        component: 'skill-analyzer · Repository',
+        type: 'image',
+        file: 'screenshots/vscode-files.png',
+        description: 'כל רכיבי הפרויקט מאורגנים בתיקייה מסודרת הכוללת את קובץ הזרימה, ממשקי הווב, קורות החיים, קובץ הפלט, התיעוד וצילומי המסך.',
+        visualNote: 'עץ הקבצים ב-VS Code: workflow.json, index.html, demo.html, data/cv.md, skill_gaps.csv, README.md ותיקיית screenshots.',
+        input: 'כל קבצי הקוד, הנתונים והתיעוד של הפרויקט.',
+        output: 'חבילת הגשה שלמה ומוכנה להרצה או להרחבה לענן.'
+      }
+    ];
+
+    let currentIndex = 0;
+
+    const stepperNav = document.getElementById('stepperNav');
+    const stepCounter = document.getElementById('stepCounter');
+    const componentTag = document.getElementById('componentTag');
+    const mediaBadge = document.getElementById('mediaBadge');
+    const stageTitle = document.getElementById('stageTitle');
+    const stageDescription = document.getElementById('stageDescription');
+    const stageVisualNote = document.getElementById('stageVisualNote');
+    const stageInput = document.getElementById('stageInput');
+    const stageOutput = document.getElementById('stageOutput');
+    const stageVisual = document.getElementById('stageVisual');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+
+    function renderNav() {
+      stepperNav.innerHTML = '';
+      steps.forEach((step, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'step-tab' + (idx === currentIndex ? ' active' : '');
+        btn.textContent = step.shortTitle;
+        btn.addEventListener('click', () => {
+          currentIndex = idx;
+          renderStep();
+        });
+        stepperNav.appendChild(btn);
+      });
+    }
+
+    function renderStep() {
+      const step = steps[currentIndex];
+      renderNav();
+
+      stepCounter.textContent = `שלב ${currentIndex + 1} מתוך ${steps.length}`;
+      componentTag.textContent = step.component;
+      mediaBadge.textContent = step.type === 'video' ? 'הקלטת מסך (וידאו)' : 'צילום מסך';
+      stageTitle.textContent = step.title;
+      stageDescription.textContent = step.description;
+      stageVisualNote.textContent = step.visualNote;
+      stageInput.textContent = step.input;
+      stageOutput.textContent = step.output;
+
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.disabled = currentIndex === steps.length - 1;
+
+      stageVisual.innerHTML = '';
+      const wrapper = document.createElement('div');
+      wrapper.className = 'media-wrapper';
+
+      if (step.type === 'video') {
+        const videoEl = document.createElement('video');
+        videoEl.className = 'screenshot-video';
+        videoEl.src = step.file;
+        videoEl.controls = true;
+        videoEl.autoplay = true;
+        videoEl.muted = true;
+        videoEl.loop = true;
+        videoEl.playsInline = true;
+
+        const hint = document.createElement('div');
+        hint.className = 'zoom-hint';
+        hint.textContent = 'ניתן להשתמש בפקדי הנגן למטה להשהיה או להגדלה למסך מלא';
+
+        wrapper.appendChild(videoEl);
+        wrapper.appendChild(hint);
+      } else {
+        const imgEl = document.createElement('img');
+        imgEl.className = 'screenshot-img';
+        imgEl.src = step.file;
+        imgEl.alt = step.title;
+        imgEl.addEventListener('click', () => {
+          lightboxImg.src = step.file;
+          lightbox.classList.add('open');
+        });
+
+        const hint = document.createElement('div');
+        hint.className = 'zoom-hint';
+        hint.textContent = 'לחצי על התמונה להגדלה מלאה';
+
+        wrapper.appendChild(imgEl);
+        wrapper.appendChild(hint);
+      }
+
+      stageVisual.appendChild(wrapper);
+    }
+
+    prevBtn.addEventListener('click', () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderStep();
+      }
+    });
+
+    nextBtn.addEventListener('click', () => {
+      if (currentIndex < steps.length - 1) {
+        currentIndex++;
+        renderStep();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (lightbox.classList.contains('open')) {
+        if (e.key === 'Escape') lightbox.classList.remove('open');
+        return;
+      }
+      if (e.key === 'ArrowLeft' && currentIndex < steps.length - 1) {
+        currentIndex++;
+        renderStep();
+      } else if (e.key === 'ArrowRight' && currentIndex > 0) {
+        currentIndex--;
+        renderStep();
+      }
+    });
+
+    lightbox.addEventListener('click', () => {
+      lightbox.classList.remove('open');
+    });
+
+    renderStep();
+  </script>
+</body>
+</html>

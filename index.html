@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skill Gap Analyzer | Smart Job Extractor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600&family=Tinos:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8f6f2;
+      --surface: #ffffff;
+      --surface-soft: #f2eee7;
+      --border: #e4ddd2;
+      --text-main: #2b2520;
+      --text-muted: #6e655d;
+      --accent: #3e637a;
+      --accent-hover: #304f63;
+      --success-bg: #edf4ef;
+      --success-text: #275937;
+      --error-bg: #faeeee;
+      --error-text: #8c2f2f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Assistant', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 36px 20px;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 28px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h1 {
+      font-family: 'Tinos', Georgia, serif;
+      font-size: 28px;
+      font-weight: 400;
+      letter-spacing: -0.3px;
+      color: var(--text-main);
+    }
+
+    .subtitle {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .badge {
+      font-size: 12px;
+      color: var(--accent);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 26px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 10px rgba(43, 37, 32, 0.03);
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .card-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .url-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    input[type="url"],
+    input[type="text"],
+    textarea {
+      width: 100%;
+      padding: 11px 14px;
+      font-family: inherit;
+      font-size: 15px;
+      color: var(--text-main);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      transition: border-color 0.2s, background-color 0.3s;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #ffffff;
+    }
+
+    .flash-fill {
+      background-color: #eaf2f7 !important;
+      border-color: var(--accent) !important;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      padding: 11px 20px;
+      cursor: pointer;
+      transition: background-color 0.2s, opacity 0.2s;
+      white-space: nowrap;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-soft);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background-color: #e7e0d5;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    .status {
+      margin-top: 14px;
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      display: none;
+    }
+
+    .status.success {
+      display: block;
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .status.error {
+      display: block;
+      background: var(--error-bg);
+      color: var(--error-text);
+    }
+
+    .status.info {
+      display: block;
+      background: var(--surface-soft);
+      color: var(--text-main);
+    }
+
+    @media (max-width: 600px) {
+      .url-row, .grid-2 {
+        flex-direction: column;
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Skill Gap Analyzer</h1>
+        <p class="subtitle">מערכת חכמה לזיהוי פערי מיומנויות ובניית סילבוס למידה אישי</p>
+      </div>
+      <span class="badge">n8n Engine · localhost:5679</span>
+    </header>
+
+    <!-- שלב 1: שאיבה אוטומטית מקישור -->
+    <section class="card">
+      <div class="card-title">שאיבה אוטומטית מקישור משרה</div>
+      <p class="card-desc">הדביקי קישור למשרה פתוחה — המערכת תשלוף את הדף ותמלא עבורך את כל השדות למטה באופן אוטומטי.</p>
+      <div class="url-row">
+        <input type="url" id="jobUrl" dir="ltr" placeholder="https://careers.company.com/jobs/..." />
+        <button type="button" id="extractBtn" class="btn-secondary">שלוף פרטי משרה</button>
+      </div>
+      <div id="extractStatus" class="status"></div>
+    </section>
+
+    <!-- שלב 2: פרטי המשרה (מתמלאים אוטומטית או ידנית) -->
+    <section class="card">
+      <div class="card-title">פרטי המשרה לניתוח</div>
+      <p class="card-desc">ניתן לערוך את הפרטים שנשלפו או להקליד משרה ידנית (למשל מתוך לינקדאין).</p>
+
+      <form id="jobForm">
+        <div class="grid-2">
+          <div class="field" style="margin-bottom:0;">
+            <label for="title">שם המשרה (Job Title)</label>
+            <input type="text" id="title" dir="auto" required placeholder="לדוגמה: Frontend & AI Developer" />
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="company">שם החברה (Company)</label>
+            <input type="text" id="company" dir="auto" required placeholder="לדוגמה: AppsFlyer" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="location">מיקום (Location)</label>
+          <input type="text" id="location" dir="auto" placeholder="לדוגמה: Tel Aviv / Hybrid" />
+        </div>
+
+        <div class="field">
+          <label for="description">תיאור המשרה ודרישות התפקיד (Job Description)</label>
+          <textarea id="description" dir="auto" required placeholder="הדביקי כאן את תיאור המשרה או שלפי אוטומטית מהקישור למעלה..."></textarea>
+        </div>
+
+        <div class="actions">
+          <button type="button" id="clearBtn" class="btn-secondary">נקה טופס</button>
+          <button type="submit" id="submitBtn" class="btn-primary">נתח פערי מיומנויות</button>
+        </div>
+        <div id="submitStatus" class="status"></div>
+      </form>
+    </section>
+  </div>
+
+  <script>
+    const N8N_BASE = 'http://localhost:5679/webhook';
+
+    const urlInput = document.getElementById('jobUrl');
+    const extractBtn = document.getElementById('extractBtn');
+    const extractStatus = document.getElementById('extractStatus');
+
+    const titleInput = document.getElementById('title');
+    const companyInput = document.getElementById('company');
+    const locationInput = document.getElementById('location');
+    const descInput = document.getElementById('description');
+
+    const jobForm = document.getElementById('jobForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const submitStatus = document.getElementById('submitStatus');
+
+    function showStatus(el, type, msg) {
+      el.className = 'status ' + type;
+      el.textContent = msg;
+    }
+
+    function flashFields() {
+      [titleInput, companyInput, locationInput, descInput].forEach(el => {
+        el.classList.add('flash-fill');
+        setTimeout(() => el.classList.remove('flash-fill'), 1200);
+      });
+    }
+
+    extractBtn.addEventListener('click', async () => {
+      const url = urlInput.value.trim();
+      if (!url) {
+        showStatus(extractStatus, 'error', 'יש להדביק קישור תקין למשרה לפני השליפה.');
+        return;
+      }
+
+      extractBtn.disabled = true;
+      extractBtn.textContent = 'שולף נתונים...';
+      showStatus(extractStatus, 'info', 'מתחבר לדף המשרה ומחלץ פרטים באמצעות Gemini...');
+
+      try {
+        const res = await fetch(`${N8N_BASE}/extract-job`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url })
+        });
+
+        if (!res.ok) throw new Error('שגיאה בתקשורת מול n8n');
+        const data = await res.json();
+
+        titleInput.value = data.title || '';
+        companyInput.value = data.company || '';
+        locationInput.value = data.location || '';
+        descInput.value = data.description || '';
+
+        flashFields();
+        showStatus(extractStatus, 'success', 'פרטי המשרה נשלפו ומולאו בטופס למטה. ניתן לערוך אותם או לשלוח לניתוח.');
+      } catch (err) {
+        showStatus(extractStatus, 'error', 'לא ניתן היה לשאוב אוטומטית מהקישור (ייתכן שהאתר חוסם גישה או ש-n8n טרם חובר). ניתן להזין ידנית למטה.');
+      } finally {
+        extractBtn.disabled = false;
+        extractBtn.textContent = 'שלוף פרטי משרה';
+      }
+    });
+
+    jobForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'שולח לניתוח...';
+      showStatus(submitStatus, 'info', 'מעביר את המשרה למנוע הניתוח ב-n8n...');
+
+      const payload = {
+        title: titleInput.value.trim(),
+        company: companyInput.value.trim(),
+        location: locationInput.value.trim() || 'Israel',
+        url: urlInput.value.trim() || 'manual-entry',
+        description: descInput.value.trim()
+      };
+
+      try {
+        const res = await fetch(`${N8N_BASE}/submit-job`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        if (!res.ok) throw new Error('שגיאה בשליחה ל-n8n');
+        showStatus(submitStatus, 'success', 'המשרה נשלחה בהצלחה! מנוע Gemini מנתח כעת פערי מיומנויות ומעדכן את skill_gaps.csv.');
+      } catch (err) {
+        showStatus(submitStatus, 'error', 'שגיאה בשליחה ל-n8n. ודאי שהשרת פעיל על localhost:5679 שהזרימה מפורסמת (Published).');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'נתח פערי מיומנויות';
+      }
+    });
+
+    clearBtn.addEventListener('click', () => {
+      urlInput.value = '';
+      jobForm.reset();
+      extractStatus.className = 'status';
+      submitStatus.className = 'status';
+    });
+  </script>
+</body>
+</html>
