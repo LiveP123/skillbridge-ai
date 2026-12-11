@@ -4,12 +4,19 @@ An end-to-end AI automation pipeline built with **n8n**, **Gemini Hydrogen**, a 
 
 An end-to-end AI automation pipeline built with **n8n**, **Gemini Hydrogen**, a custom **HTML/JS Web Interface**, **Gmail (SMTP)**, and **Notion**. The system continuously compares real-world job market requirements against a candidate's resume (`cv.md`), identifies missing technical skills ranked by market demand, generates focused mini-syllabi, and delivers a styled RTL HTML report straight to the user's inbox.
 
-## Live Demo & Video Walkthrough
+## Live Demo & Screenshots
 
-- **[Watch Full Workflow & Output Demo (Google Drive)][(YOUR_GOOGLE_DRIVE_LINK](https://drive.google.com/drive/folders/1pbVAGDggLSxqUijOOZS42kffgqzCRNzu?usp=drive_link))** — Live walkthrough covering the n8n automation execution, personalized Gmail RTL skill-gap report, and Notion tracker sync.
-- **Interactive Local Walkthrough:** Download the repository and open `demo.html` in any browser to step through all screenshots and screen recordings (`screenshots/`).
+### 1. Web Interface & Automatic Job Extraction (`index.html`)
+![Extracted Job Details](screenshots/extracred%20job%20URL.png)
 
-## Architecture & Workflow
+### 2. End-to-End Automation Pipeline (`n8n` + `Gemini Hydrogen`)
+![n8n Workflow Execution](screenshots/submitted%20job%20flow.png)
+- [Download Live Execution Recording (`automation flow.mp4`)](screenshots/automation%20flow.mp4)
+
+### 3. Personalized Hebrew RTL Skill-Gap Report (`Gmail`)
+![Gmail Skill Gap Report](screenshots/recieved%20email%201.png)
+- [Download Gmail Report Walkthrough (`recieved email.mp4`)](screenshots/recieved%20email.mp4)
+- [Download Notion Tracker Sync (`skill gap tracker.mp4`)](screenshots/skill%20gap%20tracker.mp4)
 
 ## Architecture & Workflow
 
