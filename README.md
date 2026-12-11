@@ -2,6 +2,15 @@
 
 An end-to-end AI automation pipeline built with **n8n**, **Gemini Hydrogen**, a custom **HTML/JS Web Interface**, **Gmail (SMTP)**, and **Notion**. The system continuously compares real-world job market requirements against a candidate's resume (`cv.md`), identifies missing technical skills ranked by market demand, generates focused mini-syllabi, and delivers a styled RTL HTML report straight to the user's inbox.
 
+An end-to-end AI automation pipeline built with **n8n**, **Gemini Hydrogen**, a custom **HTML/JS Web Interface**, **Gmail (SMTP)**, and **Notion**. The system continuously compares real-world job market requirements against a candidate's resume (`cv.md`), identifies missing technical skills ranked by market demand, generates focused mini-syllabi, and delivers a styled RTL HTML report straight to the user's inbox.
+
+## Live Demo & Video Walkthrough
+
+- **[Watch Full Workflow & Output Demo (Google Drive)][(YOUR_GOOGLE_DRIVE_LINK](https://drive.google.com/drive/folders/1pbVAGDggLSxqUijOOZS42kffgqzCRNzu?usp=drive_link))** — Live walkthrough covering the n8n automation execution, personalized Gmail RTL skill-gap report, and Notion tracker sync.
+- **Interactive Local Walkthrough:** Download the repository and open `demo.html` in any browser to step through all screenshots and screen recordings (`screenshots/`).
+
+## Architecture & Workflow
+
 ## Architecture & Workflow
 
 1. **Automated Market Ingestion (Scheduled Trigger):**
